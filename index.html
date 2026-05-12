@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Huruf A-Z - Game Seru dengan Suara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FFF8E7;
+            --bg-secondary: #FFE4B5;
+            --accent-orange: #FF6B35;
+            --accent-yellow: #FFD93D;
+            --accent-green: #6BCB77;
+            --accent-blue: #4D96FF;
+            --accent-pink: #FF6B9D;
+            --text-dark: #2D3436;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        .font-display { font-family: 'Fredoka One', cursive; }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F4FF 40%, #FFF8E7 70%, #FFE4B5 100%);
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.9;
+            animation: float-cloud linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 120px; height: 40px;
+            top: 10%; left: -150px;
+            animation-duration: 25s;
+        }
+        .cloud-1::before { width: 50px; height: 50px; top: -25px; left: 20px; }
+        .cloud-1::after { width: 35px; height: 35px; top: -15px; left: 55px; }
+
+        .cloud-2 {
+            width: 100px; height: 35px;
+            top: 20%; left: -130px;
+            animation-duration: 30s; animation-delay: 5s;
+        }
+        .cloud-2::before { width: 45px; height: 45px; top: -22px; left: 15px; }
+        .cloud-2::after { width: 30px; height: 30px; top: -12px; left: 48px; }
+
+        .cloud-3 {
+            width: 140px; height: 45px;
+            top: 8%; left: -170px;
+            animation-duration: 35s; animation-delay: 10s;
+        }
+        .cloud-3::before { width: 55px; height: 55px; top: -28px; left: 25px; }
+        .cloud-3::after { width: 40px; height: 40px; top: -18px; left: 65px; }
+
+        @keyframes float-cloud {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 5%; right: 10%;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, #FFD93D 60%, #FFA500 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255,217,61,0.8), 0 0 100px rgba(255,165,0,0.4);
+            animation: pulse-sun 3s ease-in-out infinite;
+        }
+        @keyframes pulse-sun {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Grass & Flowers */
+        .grass-container {
+            position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 120px; overflow: hidden;
+        }
+        .grass {
+            position: absolute; bottom: 0;
+            width: 100%; height: 80px;
+            background: linear-gradient(180deg, #7CB342 0%, #558B2F 100%);
+            border-radius: 100% 100% 0 0 / 30px 30px 0 0;
+        }
+        .flower {
+            position: absolute; bottom: 60px;
+            animation: sway 2s ease-in-out infinite;
+        }
+        .flower:nth-child(odd) { animation-delay: 0.5s; }
+        .flower:nth-child(even) { animation-delay: 1s; }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Music Notes Animation */
+        .music-note {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: note-float 2s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes note-float {
+            0% { 
+                transform: translateY(0) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-100px) rotate(20deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Mascot Character */
+        .mascot {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .mascot:hover { transform: scale(1.1) rotate(-5deg); }
+        
+        .mascot-body { width: 180px; height: 200px; position: relative; }
+        .mascot-head {
+            width: 140px; height: 130px;
+            background: linear-gradient(145deg, #FFD93D 0%, #FFC107 100%);
+            border-radius: 50% 50% 45% 45%;
+            position: absolute; top: 0; left: 20px;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.15);
+            animation: bounce-head 2s ease-in-out infinite;
+        }
+        @keyframes bounce-head {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .mascot-singing .mascot-head {
+            animation: sing-bounce 0.3s ease-in-out infinite;
+        }
+        @keyframes sing-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.02); }
+        }
+
+        .mascot-eye {
+            width: 32px; height: 38px;
+            background: white; border-radius: 50%;
+            position: absolute; top: 40px;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .mascot-eye.left { left: 28px; }
+        .mascot-eye.right { right: 28px; }
+        .mascot-pupil {
+            width: 18px; height: 20px;
+            background: #2D3436; border-radius: 50%;
+            position: absolute; top: 12px; left: 7px;
+            animation: look-around 4s ease-in-out infinite;
+        }
+        .mascot-pupil::after {
+            content: '';
+            width: 6px; height: 6px;
+            background: white; border-radius: 50%;
+            position: absolute; top: 3px; right: 2px;
+        }
+        @keyframes look-around {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(4px, -2px); }
+            50% { transform: translate(-3px, 2px); }
+            75% { transform: translate(2px, 3px); }
+        }
+        .mascot-cheek {
+            width: 24px; height: 14px;
+            background: #FF8A80; border-radius: 50%;
+            position: absolute; top: 75px; opacity: 0.7;
+        }
+        .mascot-cheek.left { left: 18px; }
+        .mascot-cheek.right { right: 18px; }
+        .mascot-mouth {
+            width: 40px; height: 20px;
+            border-bottom: 4px solid #E65100;
+            border-radius: 0 0 50% 50%;
+            position: absolute; top: 85px; left: 50px;
+            transition: all 0.2s ease;
+        }
+        .mascot-singing .mascot-mouth {
+            width: 25px; height: 25px;
+            border: 4px solid #E65100;
+            border-radius: 50%;
+            background: #8B0000;
+            animation: mouth-sing 0.3s ease-in-out infinite alternate;
+        }
+        @keyframes mouth-sing {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1.2); }
+        }
+        .mascot-body-shape {
+            width: 110px; height: 90px;
+            background: linear-gradient(145deg, #4D96FF 0%, #2979FF 100%);
+            border-radius: 50% 50% 40% 40%;
+            position: absolute; bottom: 10px; left: 35px;
+            box-shadow: inset -8px -8px 15px rgba(0,0,0,0.15);
+        }
+        .mascot-arm {
+            width: 25px; height: 60px;
+            background: linear-gradient(145deg, #4D96FF 0%, #2979FF 100%);
+            border-radius: 20px;
+            position: absolute; bottom: 30px;
+        }
+        .mascot-arm.left {
+            left: 15px; transform: rotate(20deg);
+            animation: wave-left 1.5s ease-in-out infinite;
+        }
+        .mascot-arm.right {
+            right: 15px; transform: rotate(-20deg);
+            animation: wave-right 1.5s ease-in-out infinite 0.5s;
+        }
+        .mascot-singing .mascot-arm.left {
+            animation: dance-left 0.5s ease-in-out infinite alternate;
+        }
+        .mascot-singing .mascot-arm.right {
+            animation: dance-right 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes dance-left {
+            0% { transform: rotate(20deg); }
+            100% { transform: rotate(45deg); }
+        }
+        @keyframes dance-right {
+            0% { transform: rotate(-20deg); }
+            100% { transform: rotate(-45deg); }
+        }
+        @keyframes wave-left {
+            0%, 100% { transform: rotate(20deg); }
+            50% { transform: rotate(35deg); }
+        }
+        @keyframes wave-right {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(-35deg); }
+        }
+
+        /* Letter Cards */
+        .letter-card {
+            width: 70px; height: 85px;
+            border-radius: 16px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative; overflow: hidden;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .letter-card:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 14px 0 rgba(0,0,0,0.1), 0 16px 30px rgba(0,0,0,0.15);
+        }
+        .letter-card:active {
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .letter-card.learned { animation: celebrate 0.6s ease; }
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-5deg); }
+            50% { transform: scale(1.15) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .letter-card .letter {
+            font-size: 36px; font-weight: 900;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+            line-height: 1;
+        }
+        .letter-card .word {
+            font-size: 9px; font-weight: 700;
+            margin-top: 4px; text-align: center;
+            padding: 0 4px; line-height: 1.2;
+        }
+
+        /* Letter Colors */
+        .card-a { background: linear-gradient(145deg, #FF6B6B, #EE5A5A); color: white; }
+        .card-b { background: linear-gradient(145deg, #4ECDC4, #44A39D); color: white; }
+        .card-c { background: linear-gradient(145deg, #FFE66D, #F4D03F); color: #5D4E37; }
+        .card-d { background: linear-gradient(145deg, #95E1D3, #7BC9BE); color: #2D5A5A; }
+        .card-e { background: linear-gradient(145deg, #F38181, #E06C6C); color: white; }
+        .card-f { background: linear-gradient(145deg, #AA96DA, #957DCD); color: white; }
+        .card-g { background: linear-gradient(145deg, #6BCB77, #5AB565); color: white; }
+        .card-h { background: linear-gradient(145deg, #FFD93D, #F4C430); color: #5D4E37; }
+        .card-i { background: linear-gradient(145deg, #4D96FF, #3D7BE0); color: white; }
+        .card-j { background: linear-gradient(145deg, #FF6B9D, #E85A8A); color: white; }
+        .card-k { background: linear-gradient(145deg, #A8E6CF, #8DD9BA); color: #2D5A5A; }
+        .card-l { background: linear-gradient(145deg, #FFAB73, #F4985E); color: white; }
+        .card-m { background: linear-gradient(145deg, #C7CEEA, #A8B5DB); color: #3D3D5C; }
+        .card-n { background: linear-gradient(145deg, #FF8B94, #E67A82); color: white; }
+        .card-o { background: linear-gradient(145deg, #FFA07A, #F58B63); color: white; }
+        .card-p { background: linear-gradient(145deg, #DDA0DD, #C88AC8); color: white; }
+        .card-q { background: linear-gradient(145deg, #98D8C8, #7CC4B2); color: #2D5A5A; }
+        .card-r { background: linear-gradient(145deg, #F7DC6F, #E5CA5A); color: #5D4E37; }
+        .card-s { background: linear-gradient(145deg, #FF7675, #E56362); color: white; }
+        .card-t { background: linear-gradient(145deg, #74B9FF, #5AA5EB); color: white; }
+        .card-u { background: linear-gradient(145deg, #55EFC4, #3DD4AD); color: #2D5A5A; }
+        .card-v { background: linear-gradient(145deg, #FD79A8, #E86393); color: white; }
+        .card-w { background: linear-gradient(145deg, #FDCB6E, #E5B658); color: #5D4E37; }
+        .card-x { background: linear-gradient(145deg, #6C5CE7, #5A4BD1); color: white; }
+        .card-y { background: linear-gradient(145deg, #00B894, #00997A); color: white; }
+        .card-z { background: linear-gradient(145deg, #E17055, #CD5D43); color: white; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: white; border-radius: 30px;
+            padding: 40px; max-width: 480px; width: 90%;
+            text-align: center;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            position: relative; overflow: hidden;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        .close-btn {
+            position: absolute; top: 15px; right: 15px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: #f0f0f0; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #666;
+            transition: all 0.2s ease;
+        }
+        .close-btn:hover { background: #e0e0e0; transform: rotate(90deg); }
+        .big-letter {
+            font-size: 120px; font-weight: 900;
+            line-height: 1; margin-bottom: 10px;
+            animation: pop-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .big-word {
+            font-size: 32px; font-weight: 800;
+            margin-bottom: 20px; color: #555;
+        }
+        .illustration {
+            width: 160px; height: 140px;
+            margin: 20px auto;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Sound Controls */
+        .sound-controls {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            z-index: 150;
+            display: flex; gap: 10px;
+        }
+        .sound-btn {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .sound-btn:hover {
+            transform: scale(1.1);
+        }
+        .sound-btn:active {
+            transform: scale(0.95);
+        }
+        .sound-btn.music-btn {
+            background: linear-gradient(145deg, #FF6B9D, #E85A8A);
+            color: white;
+        }
+        .sound-btn.sfx-btn {
+            background: linear-gradient(145deg, #4D96FF, #3D7BE0);
+            color: white;
+        }
+        .sound-btn.voice-btn {
+            background: linear-gradient(145deg, #6BCB77, #5AB565);
+            color: white;
+        }
+        .sound-btn.muted {
+            background: linear-gradient(145deg, #bdc3c7, #95a5a6);
+        }
+        .sound-btn.playing {
+            animation: pulse-btn 1s ease-in-out infinite;
+        }
+        @keyframes pulse-btn {
+            0%, 100% { box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 4px 25px rgba(255,107,157,0.6); }
+        }
+
+        /* Play Button in Modal */
+        .play-sound-btn {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #FF6B35, #E55A25);
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            margin: 15px auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+        .play-sound-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.6);
+        }
+        .play-sound-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.8);
+            border-radius: 20px; padding: 15px 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            height: 20px; background: #e0e0e0;
+            border-radius: 10px; overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6BCB77, #4D96FF, #FF6B9D);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: shimmer 2s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed; pointer-events: none; z-index: 200;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px; height: 10px; border-radius: 2px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg) scale(0); opacity: 0; }
+        }
+
+        /* Speech Bubble */
+        #speech-bubble {
+            position: fixed;
+            background: white; border-radius: 20px;
+            padding: 12px 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            font-weight: bold; font-size: 15px;
+            z-index: 50; opacity: 0;
+            transition: all 0.3s ease; pointer-events: none;
+            max-width: 200px;
+        }
+        #speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 50%;
+            transform: translateX(-50%);
+            width: 16px; height: 16px;
+            background: white; rotate: 45deg;
+        }
+
+        /* Volume Slider */
+        .volume-control {
+            position: fixed;
+            bottom: 90px; right: 20px;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 149;
+            display: none;
+        }
+        .volume-control.show { display: block; }
+        .volume-slider {
+            width: 120px; height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #FF6B9D, #E85A8A);
+            cursor: pointer;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 640px) {
+            .letter-card {
+                width: 52px; height: 70px; border-radius: 12px;
+            }
+            .letter-card .letter { font-size: 26px; }
+            .letter-card .word { font-size: 7px; }
+            .mascot-body { width: 130px; height: 150px; }
+            .mascot-head { width: 100px; height: 92px; left: 15px; }
+            .mascot-eye { width: 24px; height: 28px; top: 30px; }
+            .mascot-eye.left { left: 20px; }
+            .mascot-eye.right { right: 20px; }
+            .mascot-pupil { width: 13px; height: 15px; top: 8px; left: 5px; }
+            .mascot-mouth { width: 28px; height: 14px; top: 62px; left: 36px; }
+            .mascot-body-shape { width: 78px; height: 64px; left: 26px; }
+            .mascot-arm { width: 18px; height: 44px; bottom: 22px; }
+            .sun { width: 55px; height: 55px; right: 5%; }
+            .big-letter { font-size: 85px; }
+            .big-word { font-size: 24px; }
+            .sound-controls { bottom: 10px; right: 10px; }
+            .sound-btn { width: 48px; height: 48px; font-size: 20px; }
+            .volume-control { bottom: 70px; right: 10px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+    <!-- Animated Background -->
+    <div class="animated-bg" id="animatedBg">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="grass-container">
+            <div class="grass"></div>
+            <svg class="flower" style="left: 10%;" width="30" height="50" viewBox="0 0 30 50">
+                <line x1="15" y1="20" x2="15" y2="50" stroke="#558B2F" stroke-width="3"/>
+                <circle cx="15" cy="15" r="10" fill="#FF6B9D"/>
+                <circle cx="15" cy="15" r="5" fill="#FFD93D"/>
+            </svg>
+            <svg class="flower" style="left: 30%;" width="25" height="45" viewBox="0 0 25 45">
+                <line x1="12" y1="18" x2="12" y2="45" stroke="#558B2F" stroke-width="2"/>
+                <circle cx="12" cy="13" r="8" fill="#4D96FF"/>
+                <circle cx="12" cy="13" r="4" fill="#FFD93D"/>
+            </svg>
+            <svg class="flower" style="left: 55%;" width="28" height="48" viewBox="0 0 28 48">
+                <line x1="14" y1="19" x2="14" y2="48" stroke="#558B2F" stroke-width="3"/>
+                <circle cx="14" cy="14" r="9" fill="#FF6B35"/>
+                <circle cx="14" cy="14" r="4" fill="#FFD93D"/>
+            </svg>
+            <svg class="flower" style="left: 75%;" width="26" height="46" viewBox="0 0 26 46">
+                <line x1="13" y1="17" x2="13" y2="46" stroke="#558B2F" stroke-width="2"/>
+                <circle cx="13" cy="12" r="8" fill="#9B59B6"/>
+                <circle cx="13" cy="12" r="4" fill="#FFD93D"/>
+            </svg>
+            <svg class="flower" style="left: 90%;" width="24" height="42" viewBox="0 0 24 42">
+                <line x1="12" y1="16" x2="12" y2="42" stroke="#558B2F" stroke-width="2"/>
+                <circle cx="12" cy="11" r="7" fill="#6BCB77"/>
+                <circle cx="12" cy="11" r="3" fill="#FFD93D"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 container mx-auto px-4 pt-6">
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <h1 class="font-display text-3xl sm:text-5xl mb-2" style="color: var(--accent-orange); text-shadow: 3px 3px 0 #FFE4B5, 5px 5px 0 rgba(0,0,0,0.1);">
+                Belajar Huruf A-Z
+            </h1>
+            <p class="text-lg sm:text-xl font-bold" style="color: var(--text-dark);">
+                Dengar dan Belajar dengan Suara!
+            </p>
+        </header>
+
+        <!-- Mascot & Progress Section -->
+        <section class="flex flex-col lg:flex-row items-center justify-center gap-6 mb-8">
+            <!-- Mascot -->
+            <div class="mascot float-element" id="mascot" onclick="mascotTalk()">
+                <div class="mascot-body">
+                    <div class="mascot-head">
+                        <div class="mascot-eye left"><div class="mascot-pupil"></div></div>
+                        <div class="mascot-eye right"><div class="mascot-pupil"></div></div>
+                        <div class="mascot-cheek left"></div>
+                        <div class="mascot-cheek right"></div>
+                        <div class="mascot-mouth"></div>
+                    </div>
+                    <div class="mascot-body-shape"></div>
+                    <div class="mascot-arm left"></div>
+                    <div class="mascot-arm right"></div>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-bold text-lg" style="color: var(--text-dark);">Progres Belajar</span>
+                    <span class="font-bold text-xl" style="color: var(--accent-green);" id="progress-text">0/26</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <p class="mt-2 text-sm font-semibold" style="color: #666;" id="encouragement">Klik huruf untuk mulai belajar!</p>
+            </div>
+        </section>
+
+        <!-- Letters Grid -->
+        <section class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4" id="letters-grid"></div>
+        </section>
+
+        <!-- Reset Button -->
+        <div class="text-center mt-8">
+            <button onclick="resetProgress()" class="px-8 py-3 rounded-full font-bold text-white text-lg transition-all hover:scale-105 active:scale-95 shadow-lg" style="background: linear-gradient(145deg, #FF6B35, #E55A25);">
+                Mulai Lagi dari Awal
+            </button>
+        </div>
+    </main>
+
+    <!-- Sound Controls -->
+    <div class="sound-controls">
+        <button class="sound-btn voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Suara Pengucapan" aria-label="Toggle suara pengucapan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+        </button>
+        <button class="sound-btn music-btn" id="musicBtn" onclick="toggleMusic()" title="Musik Latar" aria-label="Toggle musik latar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+            </svg>
+        </button>
+        <button class="sound-btn sfx-btn" id="sfxBtn" onclick="toggleSFX()" title="Efek Suara" aria-label="Toggle efek suara">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Volume Control -->
+    <div class="volume-control" id="volumeControl">
+        <label class="block text-sm font-bold mb-2 text-gray-600">Volume Musik</label>
+        <input type="range" class="volume-slider" id="musicVolume" min="0" max="100" value="50" onchange="updateMusicVolume(this.value)">
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content" id="modal-content">
+            <button class="close-btn" onclick="closeModal()" aria-label="Tutup">&times;</button>
+            <div class="big-letter font-display" id="modal-letter">A</div>
+            <div class="big-word font-display" id="modal-word">Apel</div>
+            
+            <!-- Play Sound Button -->
+            <button class="play-sound-btn" id="playSoundBtn" onclick="playCurrentLetterSound()" aria-label="Putar suara">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </button>
+            <p class="text-sm text-gray-500 font-semibold">Klik untuk dengar suara!</p>
+
+            <div class="illustration" id="modal-illustration"></div>
+            <p class="text-gray-600 font-semibold text-lg" id="modal-description">Ini adalah apel!</p>
+            <button onclick="markAsLearned()" class="mt-6 px-8 py-3 rounded-full font-bold text-white text-lg transition-all hover:scale-105 active:scale-95 shadow-lg" style="background: linear-gradient(145deg, #6BCB77, #5AB565);" id="learned-btn">
+                Sudah Hafal!
+            </button>
+        </div>
+    </div>
+
+    <!-- Speech Bubble -->
+    <div id="speech-bubble"><span id="speech-text">Halo teman-teman!</span></div>
+
+    <script>
+        // ==================== DATA ====================
+        const lettersData = [
+            { letter: 'A', word: 'Apel', description: 'Apel buahnya merah, renyah dan manis!', color: '#FF6B6B', phonetic: 'A... Apel' },
+            { letter: 'B', word: 'Balon', description: 'Balon bisa terbang tinggi ke langit!', color: '#4ECDC4', phonetic: 'B... Balon' },
+            { letter: 'C', word: 'Catur', description: 'Catur adalah permainan yang pintar!', color: '#FFE66D', phonetic: 'C... Catur' },
+            { letter: 'D', word: 'Dinosaurus', description: 'Dinosaurus hidup jutaan tahun lalu!', color: '#95E1D3', phonetic: 'D... Dinosaurus' },
+            { letter: 'E', word: 'Elang', description: 'Elang terbang tinggi di angkasa!', color: '#F38181', phonetic: 'E... Elang' },
+            { letter: 'F', word: 'Flamingo', description: 'Flamingo berdiri dengan satu kaki!', color: '#AA96DA', phonetic: 'F... Flamingo' },
+            { letter: 'G', word: 'Gajah', description: 'Gajah punya belalai yang panjang!', color: '#6BCB77', phonetic: 'G... Gajah' },
+            { letter: 'H', word: 'Helikopter', description: 'Helikopter bisa terbang vertikal!', color: '#FFD93D', phonetic: 'H... Helikopter' },
+            { letter: 'I', word: 'Ikan', description: 'Ikan berenang di dalam air!', color: '#4D96FF', phonetic: 'I... Ikan' },
+            { letter: 'J', word: 'Jam', description: 'Jam menunjukkan waktu!', color: '#FF6B9D', phonetic: 'J... Jam' },
+            { letter: 'K', word: 'Kucing', description: 'Kucing suka mencuri-curi hati!', color: '#A8E6CF', phonetic: 'K... Kucing' },
+            { letter: 'L', word: 'Lemon', description: 'Lemon rasanya asam segar!', color: '#FFAB73', phonetic: 'L... Lemon' },
+            { letter: 'M', word: 'Matahari', description: 'Matahari memberikan cahaya terang!', color: '#C7CEEA', phonetic: 'M... Matahari' },
+            { letter: 'N', word: 'Nanas', description: 'Nanas kulitnya berduri tapi manis!', color: '#FF8B94', phonetic: 'N... Nanas' },
+            { letter: 'O', word: 'Orangutan', description: 'Orangutan tinggal di hutan!', color: '#FFA07A', phonetic: 'O... Orangutan' },
+            { letter: 'P', word: 'Panda', description: 'Panda suka makan bambu!', color: '#DDA0DD', phonetic: 'P... Panda' },
+            { letter: 'Q', word: 'Queen', description: 'Queen adalah ratu dalam bahasa Inggris!', color: '#98D8C8', phonetic: 'Q... Queen' },
+            { letter: 'R', word: 'Roket', description: 'Roket bisa terbang ke luar angkasa!', color: '#F7DC6F', phonetic: 'R... Roket' },
+            { letter: 'S', word: 'Singa', description: 'Singa adalah raja hutan!', color: '#FF7675', phonetic: 'S... Singa' },
+            { letter: 'T', word: 'Tortila', description: 'Tortila adalah roti pipih lezat!', color: '#74B9FF', phonetic: 'T... Tortila' },
+            { letter: 'U', word: 'Ubur-ubur', description: 'Ubur-ubur berenang di laut!', color: '#55EFC4', phonetic: 'U... Ubur ubur' },
+            { letter: 'V', word: 'Violin', description: 'Violin menghasilkan musik indah!', color: '#FD79A8', phonetic: 'V... Violin' },
+            { letter: 'W', word: 'Walrus', description: 'Walrus punya gading panjang!', color: '#FDCB6E', phonetic: 'W... Walrus' },
+            { letter: 'X', word: 'Xilofon', description: 'Xilofon adalah alat musik pukul!', color: '#6C5CE7', phonetic: 'X... Xilofon' },
+            { letter: 'Y', word: 'Yogurt', description: 'Yogurt enak dan sehat untuk perut!', color: '#00B894', phonetic: 'Y... Yogurt' },
+            { letter: 'Z', word: 'Zebra', description: 'Zebra punya garis-garis hitam putih!', color: '#E17055', phonetic: 'Z... Zebra' }
+        ];
+
+        // ==================== AUDIO STATE ====================
+        let audioContext = null;
+        let musicGainNode = null;
+        let sfxGainNode = null;
+        let isMusicPlaying = false;
+        let isMusicEnabled = true;
+        let isSFXEnabled = true;
+        let isVoiceEnabled = true;
+        let musicVolume = 0.5;
+        let currentNoteIndex = 0;
+        let musicInterval = null;
+
+        // Simple melody notes (frequencies in Hz)
+        const melody = [
+            { freq: 392, dur: 0.2 }, // G
+            { freq: 392, dur: 0.2 }, // G
+            { freq: 440, dur: 0.2 }, // A
+            { freq: 392, dur: 0.2 }, // G
+            { freq: 523, dur: 0.2 }, // C
+            { freq: 494, dur: 0.4 }, // B
+            { freq: 392, dur: 0.2 }, // G
+            { freq: 392, dur: 0.2 }, // G
+            { freq: 440, dur: 0.2 }, // A
+            { freq: 392, dur: 0.2 }, // G
+            { freq: 587, dur: 0.2 }, // D
+            { freq: 523, dur: 0.4 }, // C
+        ];
+
+        // ==================== STATE ====================
+        let learnedLetters = new Set();
+        let currentLetter = null;
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initAudio();
+            renderLetters();
+            loadProgress();
+            showInitialSpeech();
+        });
+
+        // ==================== AUDIO FUNCTIONS ====================
+        function initAudio() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create gain nodes
+                musicGainNode = audioContext.createGain();
+                musicGainNode.gain.value = musicVolume;
+                musicGainNode.connect(audioContext.destination);
+
+                sfxGainNode = audioContext.createGain();
+                sfxGainNode.gain.value = 0.5;
+                sfxGainNode.connect(audioContext.destination);
+            } catch (e) {
+                console.log('Web Audio API not supported');
+            }
+        }
+
+        function resumeAudio() {
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        }
+
+        // Play a single note
+        function playNote(frequency, duration, startTime, gainNode) {
+            if (!audioContext || !gainNode) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const noteGain = audioContext.createGain();
+            
+            oscillator.connect(noteGain);
+            noteGain.connect(gainNode);
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.value = frequency;
+            
+            noteGain.gain.setValueAtTime(0.3, startTime);
+            noteGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration);
+        }
+
+        // Play melody for background music
+        function playMelody() {
+            if (!audioContext || !isMusicPlaying || !isMusicEnabled || !musicGainNode) return;
+            
+            resumeAudio();
+            
+            let time = audioContext.currentTime;
+            const note = melody[currentNoteIndex];
+            
+            playNote(note.freq, note.dur, time, musicGainNode);
+            
+            currentNoteIndex = (currentNoteIndex + 1) % melody.length;
+        }
+
+        // Start/Stop background music
+        function startMusic() {
+            if (musicInterval) clearInterval(musicInterval);
+            if (isMusicEnabled && audioContext) {
+                resumeAudio();
+                isMusicPlaying = true;
+                musicInterval = setInterval(playMelody, 250);
+                document.getElementById('musicBtn').classList.add('playing');
+                document.getElementById('mascot').classList.add('mascot-singing');
+                showMusicNotes();
+            }
+        }
+
+        function stopMusic() {
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+            isMusicPlaying = false;
+            document.getElementById('musicBtn').classList.remove('playing');
+            document.getElementById('mascot').classList.remove('mascot-singing');
+        }
+
+        // Toggle functions
+        function toggleMusic() {
+            resumeAudio();
+            isMusicEnabled = !isMusicEnabled;
+            const btn = document.getElementById('musicBtn');
+            
+            if (isMusicEnabled) {
+                btn.classList.remove('muted');
+                startMusic();
+                showSpeech('Musik nyala!');
+            } else {
+                btn.classList.add('muted');
+                stopMusic();
+                showSpeech('Musik mati.');
+            }
+        }
+
+        function toggleSFX() {
+            isSFXEnabled = !isSFXEnabled;
+            const btn = document.getElementById('sfxBtn');
+            
+            if (isSFXEnabled) {
+                btn.classList.remove('muted');
+                playClickSound();
+                showSpeech('Efek suara nyala!');
+            } else {
+                btn.classList.add('muted');
+                showSpeech('Efek suara mati.');
+            }
+        }
+
+        function toggleVoice() {
+            isVoiceEnabled = !isVoiceEnabled;
+            const btn = document.getElementById('voiceBtn');
+            
+            if (isVoiceEnabled) {
+                btn.classList.remove('muted');
+                speak('Suara nyala!');
+                showSpeech('Suara nyala!');
+            } else {
+                btn.classList.add('muted');
+                showSpeech('Suara mati.');
+            }
+        }
+
+        function updateMusicVolume(value) {
+            musicVolume = value / 100;
+            if (musicGainNode) {
+                musicGainNode.gain.value = musicVolume;
+            }
+        }
+
+        // Sound Effects
+        function playClickSound() {
+            if (!audioContext || !isSFXEnabled || !sfxGainNode) return;
+            resumeAudio();
+            
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.connect(gain);
+            gain.connect(sfxGainNode);
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioContext.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
+            
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.1);
+        }
+
+        function playSuccessSound() {
+            if (!audioContext || !isSFXEnabled || !sfxGainNode) return;
+            resumeAudio();
+            
+            const notes = [523, 659, 784]; // C, E, G chord
+            notes.forEach((freq, i) => {
+                setTimeout(() => {
+                    playNote(freq, 0.3, audioContext.currentTime, sfxGainNode);
+                }, i * 100);
+            });
+        }
+
+        function playErrorSound() {
+            if (!audioContext || !isSFXEnabled || !sfxGainNode) return;
+            resumeAudio();
+            
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.connect(gain);
+            gain.connect(sfxGainNode);
+            
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(200, audioContext.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(150, audioContext.currentTime + 0.2);
+            
+            gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.2);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Text-to-Speech
+        function speak(text) {
+            if (!isVoiceEnabled) return;
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.85;
+                utterance.pitch = 1.2; // Higher pitch for child-like voice
+                utterance.volume = 1;
+                
+                // Try to find Indonesian or child-friendly voice
+                const voices = speechSynthesis.getVoices();
+                const idVoice = voices.find(v => v.lang.includes('id')) || 
+                               voices.find(v => v.lang.includes('en')) ||
+                               voices[0];
+                if (idVoice) utterance.voice = idVoice;
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playCurrentLetterSound() {
+            if (!currentLetter) return;
+            
+            const text = `Huruf ${currentLetter.letter}. ${currentLetter.phonetic}. ${currentLetter.description}`;
+            speak(text);
+            
+            // Visual feedback on button
+            const btn = document.getElementById('playSoundBtn');
+            btn.style.transform = 'scale(0.9)';
+            setTimeout(() => btn.style.transform = '', 150);
+        }
+
+        // Music notes visual effect
+        function showMusicNotes() {
+            if (!isMusicPlaying) return;
+            
+            const mascot = document.getElementById('mascot');
+            const rect = mascot.getBoundingClientRect();
+            const notes = ['♪', '♫', '♬', '🎵'];
+            
+            const note = document.createElement('div');
+            note.className = 'music-note';
+            note.textContent = notes[Math.floor(Math.random() * notes.length)];
+            note.style.left = rect.left + Math.random() * rect.width + 'px';
+            note.style.top = rect.top + 'px';
+            note.style.color = ['#FF6B9D', '#4D96FF', '#FFD93D', '#6BCB77'][Math.floor(Math.random() * 4)];
+            note.style.fontSize = (18 + Math.random() * 16) + 'px';
+            document.body.appendChild(note);
+            
+            setTimeout(() => note.remove(), 2000);
+            
+            if (isMusicPlaying) {
+                setTimeout(showMusicNotes, 500 + Math.random() * 1000);
+            }
+        }
+
+        // ==================== UI FUNCTIONS ====================
+        function renderLetters() {
+            const grid = document.getElementById('letters-grid');
+            grid.innerHTML = '';
+
+            lettersData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `letter-card card-${item.letter.toLowerCase()}`;
+                card.setAttribute('data-letter', item.letter);
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `Huruf ${item.letter} - ${item.word}`);
+                
+                if (learnedLetters.has(item.letter)) {
+                    card.classList.add('learned');
+                    card.style.opacity = '0.7';
+                }
+
+                card.innerHTML = `
+                    <span class="letter font-display">${item.letter}</span>
+                    <span class="word">${item.word}</span>
+                `;
+
+                card.addEventListener('click', () => openModal(item));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(item);
+                    }
+                });
+
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                    card.style.opacity = learnedLetters.has(item.letter) ? '0.7' : '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(item) {
+            resumeAudio();
+            playClickSound();
+            
+            currentLetter = item;
+            const modal = document.getElementById('modal');
+            
+            document.getElementById('modal-letter').textContent = item.letter;
+            document.getElementById('modal-letter').style.color = item.color;
+            document.getElementById('modal-word').textContent = item.word;
+            document.getElementById('modal-description').textContent = item.description;
+            
+            generateIllustration(item);
+
+            const btn = document.getElementById('learned-btn');
+            if (learnedLetters.has(item.letter)) {
+                btn.textContent = 'Sudah Dipelajari!';
+                btn.style.background = 'linear-gradient(145deg, #95a5a6, #7f8c8d)';
+            } else {
+                btn.textContent = 'Sudah Hafal!';
+                btn.style.background = 'linear-gradient(145deg, #6BCB77, #5AB565)';
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Auto-play sound when modal opens
+            setTimeout(() => {
+                playCurrentLetterSound();
+            }, 300);
+
+            showSpeech(`Ini huruf ${item.letter}!`);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            currentLetter = null;
+        }
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function markAsLearned() {
+            if (!currentLetter) return;
+
+            const wasNew = !learnedLetters.has(currentLetter.letter);
+            learnedLetters.add(currentLetter.letter);
+            
+            updateProgress();
+            saveProgress();
+
+            const card = document.querySelector(`[data-letter="${currentLetter.letter}"]`);
+            if (card) {
+                card.classList.add('learned');
+                card.style.opacity = '0.7';
+            }
+
+            if (wasNew) {
+                playSuccessSound();
+                createConfetti();
+                speak(`Hebat! Kamu sudah hafal huruf ${currentLetter.letter}!`);
+                showSpeech('Hebat! Kamu sudah hafal!');
+                
+                if (learnedLetters.size === 26) {
+                    setTimeout(() => {
+                        speak('LUAR BIASA! Kamu hafal semua huruf dari A sampai Z!');
+                        showSpeech('LUAR BIASA! Semua huruf sudah hafal!');
+                        createConfetti();
+                        createConfetti();
+                        playSuccessSound();
+                    }, 1000);
+                }
+            } else {
+                playClickSound();
+            }
+
+            closeModal();
+        }
+
+        function updateProgress() {
+            const count = learnedLetters.size;
+            const percentage = (count / 26) * 100;
+            
+            document.getElementById('progress-text').textContent = `${count}/26`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+
+            const encouragements = [
+                'Klik huruf untuk mulai belajar!',
+                'Bagus! Terus belajar ya!',
+                'Wah kamu pintar sekali!',
+                'Hampir selesai! Semangat!',
+                'LUAR BIASA! Kamu hebat!'
+            ];
+            
+            let idx = 0;
+            if (count > 0 && count <= 5) idx = 1;
+            else if (count > 5 && count <= 12) idx = 2;
+            else if (count > 12 && count < 26) idx = 3;
+            else if (count === 26) idx = 4;
+            
+            document.getElementById('encouragement').textContent = encouragements[idx];
+        }
+
+        function saveProgress() {
+            localStorage.setItem('learnedLetters', JSON.stringify([...learnedLetters]));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('learnedLetters');
+            if (saved) {
+                learnedLetters = new Set(JSON.parse(saved));
+                updateProgress();
+            }
+        }
+
+        function resetProgress() {
+            playClickSound();
+            if (confirm('Yakin ingin memulai dari awal?')) {
+                learnedLetters.clear();
+                saveProgress();
+                renderLetters();
+                updateProgress();
+                speak('Oke! Mari belajar lagi dari awal!');
+                showSpeech('Oke! Mari belajar lagi!');
+            }
+        }
+
+        // SVG Illustrations
+        function generateIllustration(item) {
+            const container = document.getElementById('modal-illustration');
+            const illustrations = {
+                'A': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="65" rx="40" ry="35" fill="#FF6B6B"/>
+                    <path d="M60 30 Q75 30 78 45 Q80 55 60 55 Q40 55 42 45 Q45 30 60 30" fill="#4CAF50"/>
+                    <ellipse cx="52" cy="42" rx="4" ry="5" fill="#333" opacity="0.3"/>
+                    <path d="M55 25 Q60 15 65 25" stroke="#5D4037" stroke-width="3" fill="none"/>
+                </svg>`,
+                'B': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="50" rx="30" ry="40" fill="#4ECDC4"/>
+                    <path d="M45 15 Q60 5 75 15" stroke="#333" stroke-width="2" fill="none"/>
+                    <polygon points="60,5 55,15 65,15" fill="#FF6B6B"/>
+                    <path d="M30 50 Q20 50 20 60 Q20 70 30 70" stroke="#333" stroke-width="2" fill="none"/>
+                </svg>`,
+                'C': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <rect x="25" y="20" width="70" height="60" rx="5" fill="#F5DEB3" stroke="#8B4513" stroke-width="3"/>
+                    <rect x="35" y="30" width="12" height="12" fill="#fff" stroke="#333" stroke-width="1"/>
+                    <rect x="53" y="30" width="12" height="12" fill="#333"/>
+                    <rect x="71" y="30" width="12" height="12" fill="#fff" stroke="#333" stroke-width="1"/>
+                    <rect x="35" y="48" width="12" height="12" fill="#333"/>
+                    <rect x="53" y="48" width="12" height="12" fill="#fff" stroke="#333" stroke-width="1"/>
+                    <rect x="71" y="48" width="12" height="12" fill="#333"/>
+                    <rect x="35" y="66" width="12" height="12" fill="#fff" stroke="#333" stroke-width="1"/>
+                    <rect x="53" y="66" width="12" height="12" fill="#333"/>
+                    <rect x="71" y="66" width="12" height="12" fill="#fff" stroke="#333" stroke-width="1"/>
+                </svg>`,
+                'D': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="35" ry="30" fill="#95E1D3"/>
+                    <circle cx="45" cy="45" r="6" fill="#333"/>
+                    <circle cx="75" cy="45" r="6" fill="#333"/>
+                    <path d="M50 65 Q60 75 70 65" stroke="#333" stroke-width="3" fill="none"/>
+                    <polygon points="60,20 55,30 65,30" fill="#FF6B6B"/>
+                    <path d="M30 55 L15 45 M30 55 L15 65" stroke="#95E1D3" stroke-width="4"/>
+                </svg>`,
+                'E': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="30" ry="25" fill="#8B4513"/>
+                    <path d="M40 40 Q60 25 80 40" fill="#F5DEB3"/>
+                    <circle cx="48" cy="50" r="5" fill="#fff"/>
+                    <circle cx="72" cy="50" r="5" fill="#fff"/>
+                    <circle cx="49" cy="51" r="2" fill="#333"/>
+                    <circle cx="73" cy="51" r="2" fill="#333"/>
+                    <path d="M52 62 Q60 68 68 62" stroke="#FF6B6B" stroke-width="2" fill="none"/>
+                    <path d="M30 55 Q20 40 25 30 M90 55 Q100 40 95 30" stroke="#8B4513" stroke-width="4" fill="none"/>
+                </svg>`,
+                'F': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="60" rx="25" ry="30" fill="#FF69B4"/>
+                    <circle cx="60" cy="30" r="15" fill="#FF69B4"/>
+                    <path d="M50 28 Q60 23 70 28" stroke="#333" stroke-width="2" fill="none"/>
+                    <circle cx="54" cy="33" r="3" fill="#333"/>
+                    <circle cx="66" cy="33" r="3" fill="#333"/>
+                    <path d="M57 40 Q60 43 63 40" stroke="#333" stroke-width="2" fill="none"/>
+                    <line x1="60" y1="45" x2="60" y2="90" stroke="#FF69B4" stroke-width="6"/>
+                </svg>`,
+                'G': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="38" ry="35" fill="#6BCB77"/>
+                    <circle cx="45" cy="45" r="7" fill="#fff"/>
+                    <circle cx="75" cy="45" r="7" fill="#fff"/>
+                    <circle cx="47" cy="46" r="4" fill="#333"/>
+                    <circle cx="77" cy="46" r="4" fill="#333"/>
+                    <path d="M50 65 Q60 75 70 65" stroke="#333" stroke-width="3" fill="none"/>
+                    <path d="M25 50 Q10 45 8 55 Q6 65 20 60" fill="#6BCB77" stroke="#5AB565" stroke-width="2"/>
+                    <path d="M95 50 Q110 45 112 55 Q114 65 100 60" fill="#6BCB77" stroke="#5AB565" stroke-width="2"/>
+                </svg>`,
+                'H': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="35" ry="28" fill="#DDD"/>
+                    <rect x="45" y="20" width="30" height="15" rx="5" fill="#888"/>
+                    <line x1="50" y1="27" x2="55" y2="27" stroke="#333" stroke-width="2"/>
+                    <line x1="60" y1="27" x2="65" y2="27" stroke="#333" stroke-width="2"/>
+                    <line x1="70" y1="27" x2="75" y2="27" stroke="#333" stroke-width="2"/>
+                    <rect x="52" y="50" width="16" height="20" rx="2" fill="#333"/>
+                    <circle cx="60" cy="62" r="3" fill="#FF6B6B"/>
+                    <rect x="35" y="75" width="10" height="15" fill="#888"/>
+                    <rect x="75" y="75" width="10" height="15" fill="#888"/>
+                </svg>`,
+                'I': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="60" rx="25" ry="20" fill="#4D96FF"/>
+                    <path d="M45 50 Q60 40 75 50" fill="#87CEEB"/>
+                    <circle cx="50" cy="55" r="4" fill="#fff"/>
+                    <circle cx="70" cy="55" r="4" fill="#fff"/>
+                    <circle cx="51" cy="56" r="2" fill="#333"/>
+                    <circle cx="71" cy="56" r="2" fill="#333"/>
+                    <path d="M55 65 Q60 70 65 65" stroke="#FF6B6B" stroke-width="2" fill="none"/>
+                    <path d="M35 60 Q25 50 30 40" stroke="#4D96FF" stroke-width="4" fill="none"/>
+                    <path d="M85 60 Q95 50 90 40" stroke="#4D96FF" stroke-width="4" fill="none"/>
+                </svg>`,
+                'J': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <circle cx="60" cy="50" r="30" fill="#FF6B9D"/>
+                    <circle cx="48" cy="42" r="6" fill="#fff"/>
+                    <circle cx="72" cy="42" r="6" fill="#fff"/>
+                    <circle cx="49" cy="43" r="3" fill="#333"/>
+                    <circle cx="73" cy="43" r="3" fill="#333"/>
+                    <ellipse cx="60" cy="58" rx="8" ry="5" fill="#FF1493"/>
+                    <path d="M52 62 Q60 70 68 62" stroke="#333" stroke-width="2" fill="none"/>
+                    <line x1="60" y1="80" x2="60" y2="95" stroke="#FF6B9D" stroke-width="4"/>
+                    <line x1="50" y1="83" x2="45" y2="92" stroke="#FF6B9D" stroke-width="3"/>
+                    <line x1="70" y1="83" x2="75" y2="92" stroke="#FF6B9D" stroke-width="3"/>
+                </svg>`,
+                'K': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="28" ry="25" fill="#FFA500"/>
+                    <polygon points="60,25 55,35 65,35" fill="#FFA500"/>
+                    <circle cx="50" cy="48" r="5" fill="#fff"/>
+                    <circle cx="70" cy="48" r="5" fill="#fff"/>
+                    <circle cx="51" cy="49" r="2.5" fill="#333"/>
+                    <circle cx="71" cy="49" r="2.5" fill="#333"/>
+                    <ellipse cx="60" cy="62" rx="6" ry="4" fill="#FF1493"/>
+                    <path d="M35 55 Q25 45 28 35" stroke="#FFA500" stroke-width="3" fill="none"/>
+                    <path d="M85 55 Q95 45 92 35" stroke="#FFA500" stroke-width="3" fill="none"/>
+                    <line x1="45" y1="78" x2="40" y2="92" stroke="#333" stroke-width="3"/>
+                    <line x1="55" y1="80" x2="55" y2="95" stroke="#333" stroke-width="3"/>
+                    <line x1="65" y1="80" x2="65" y2="95" stroke="#333" stroke-width="3"/>
+                    <line x1="75" y1="78" x2="80" y2="92" stroke="#333" stroke-width="3"/>
+                </svg>`,
+                'L': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="30" ry="25" fill="#FFD700"/>
+                    <circle cx="48" cy="48" r="5" fill="#fff"/>
+                    <circle cx="72" cy="48" r="5" fill="#fff"/>
+                    <circle cx="49" cy="49" r="2.5" fill="#333"/>
+                    <circle cx="73" cy="49" r="2.5" fill="#333"/>
+                    <path d="M52 62 Q60 68 68 62" stroke="#333" stroke-width="2" fill="none"/>
+                    <ellipse cx="35" cy="55" rx="8" ry="12" fill="#FFD700"/>
+                    <ellipse cx="85" cy="55" rx="8" ry="12" fill="#FFD700"/>
+                </svg>`,
+                'M': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <circle cx="60" cy="35" r="25" fill="#FFE4B5"/>
+                    <circle cx="60" cy="65" rx="30" ry="25" fill="#FFE4B5"/>
+                    <circle cx="48" cy="30" r="5" fill="#333"/>
+                    <circle cx="72" cy="30" r="5" fill="#333"/>
+                    <path d="M52 42 Q60 48 68 42" stroke="#333" stroke-width="2" fill="none"/>
+                    <ellipse cx="35" cy="60" rx="10" ry="15" fill="#FFE4B5"/>
+                    <ellipse cx="85" cy="60" rx="10" ry="15" fill="#FFE4B5"/>
+                    <path d="M40 80 L35 95 M50 82 L48 95 M60 83 L60 98 M70 82 L72 95 M80 80 L85 95" stroke="#333" stroke-width="3"/>
+                </svg>`,
+                'N': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <circle cx="60" cy="50" r="30" fill="#FF8B94"/>
+                    <circle cx="48" cy="43" r="6" fill="#fff"/>
+                    <circle cx="72" cy="43" r="6" fill="#fff"/>
+                    <circle cx="49" cy="44" r="3" fill="#333"/>
+                    <circle cx="73" cy="44" r="3" fill="#333"/>
+                    <ellipse cx="60" cy="58" rx="8" ry="5" fill="#FF1493"/>
+                    <path d="M50 65 Q55 72 60 68 Q65 72 70 65" stroke="#333" stroke-width="2" fill="none"/>
+                    <path d="M30 50 Q20 40 25 30" stroke="#FF8B94" stroke-width="4" fill="none"/>
+                    <path d="M90 50 Q100 40 95 30" stroke="#FF8B94" stroke-width="4" fill="none"/>
+                </svg>`,
+                'O': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="32" ry="28" fill="#FFA07A"/>
+                    <ellipse cx="60" cy="50" rx="28" ry="22" fill="#FFDAB9"/>
+                    <circle cx="50" cy="48" r="4" fill="#333"/>
+                    <circle cx="70" cy="48" r="4" fill="#333"/>
+                    <path d="M54 60 Q60 65 66 60" stroke="#333" stroke-width="2" fill="none"/>
+                    <ellipse cx="35" cy="55" rx="6" ry="10" fill="#FFA07A"/>
+                    <ellipse cx="85" cy="55" rx="6" ry="10" fill="#FFA07A"/>
+                </svg>`,
+                'P': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="28" ry="30" fill="#DDA0DD"/>
+                    <circle cx="60" cy="28" r="18" fill="#DDA0DD"/>
+                    <circle cx="52" cy="24" r="5" fill="#fff"/>
+                    <circle cx="68" cy="24" r="5" fill="#fff"/>
+                    <circle cx="53" cy="25" r="2.5" fill="#333"/>
+                    <circle cx="69" cy="25" r="2.5" fill="#333"/>
+                    <path d="M55 34 Q60 38 65 34" stroke="#333" stroke-width="2" fill="none"/>
+                    <ellipse cx="45" cy="55" rx="8" ry="15" fill="#DDA0DD"/>
+                    <ellipse cx="75" cy="55" rx="8" ry="15" fill="#DDA0DD"/>
+                    <ellipse cx="50" cy="80" rx="6" ry="10" fill="#DDA0DD"/>
+                    <ellipse cx="70" cy="80" rx="6" ry="10" fill="#DDA0DD"/>
+                </svg>`,
+                'Q': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="55" cy="50" rx="30" ry="28" fill="#98D8C8"/>
+                    <ellipse cx="55" cy="48" rx="25" ry="22" fill="#B2EBF2"/>
+                    <circle cx="45" cy="43" r="5" fill="#333"/>
+                    <circle cx="65" cy="43" r="5" fill="#333"/>
+                    <path d="M48 56 Q55 62 62 56" stroke="#333" stroke-width="2" fill="none"/>
+                    <path d="M75 70 Q85 80 80 90" stroke="#98D8C8" stroke-width="6" fill="none" stroke-linecap="round"/>
+                </svg>`,
+                'R': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <path d="M30 90 L30 30 L60 30 Q80 30 80 50 Q80 65 60 65 L30 65" fill="#F7DC6F" stroke="#D4AC0D" stroke-width="2"/>
+                    <path d="M55 65 L80 90 L65 90 L45 70 Z" fill="#F7DC6F" stroke="#D4AC0D" stroke-width="2"/>
+                    <circle cx="70" cy="25" r="12" fill="#FF6B6B"/>
+                    <polygon points="70,15 67,22 73,22" fill="#FFD93D"/>
+                    <path d="M82 25 L95 20 M82 28 L95 33" stroke="#FF6B6B" stroke-width="3"/>
+                    <line x1="60" y1="85" x2="90" y2="85" stroke="#333" stroke-width="3"/>
+                    <line x1="60" y1="90" x2="85" y2="90" stroke="#333" stroke-width="3"/>
+                </svg>`,
+                'S': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <circle cx="60" cy="50" r="32" fill="#FF7675"/>
+                    <circle cx="48" cy="42" r="6" fill="#fff"/>
+                    <circle cx="72" cy="42" r="6" fill="#fff"/>
+                    <circle cx="49" cy="43" r="3" fill="#333"/>
+                    <circle cx="73" cy="43" r="3" fill="#333"/>
+                    <path d="M50 60 Q55 68 60 64 Q65 68 70 60" stroke="#fff" stroke-width="3" fill="none"/>
+                    <path d="M28 50 Q15 45 18 35" stroke="#FF7675" stroke-width="4" fill="none"/>
+                    <path d="M92 50 Q105 45 102 35" stroke="#FF7675" stroke-width="4" fill="none"/>
+                </svg>`,
+                'T': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <rect x="45" y="35" width="30" height="50" rx="5" fill="#74B9FF"/>
+                    <rect x="35" y="25" width="50" height="18" rx="5" fill="#74B9FF"/>
+                    <circle cx="52" cy="34" r="4" fill="#fff"/>
+                    <circle cx="68" cy="34" r="4" fill="#fff"/>
+                    <circle cx="53" cy="35" r="2" fill="#333"/>
+                    <circle cx="69" cy="35" r="2" fill="#333"/>
+                    <path d="M55 45 Q60 50 65 45" stroke="#333" stroke-width="2" fill="none"/>
+                    <rect x="50" y="55" width="20" height="15" rx="2" fill="#0984E3"/>
+                    <rect x="35" y="82" width="12" height="10" rx="2" fill="#74B9FF"/>
+                    <rect x="73" y="82" width="12" height="10" rx="2" fill="#74B9FF"/>
+                </svg>`,
+                'U': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="55" rx="30" ry="25" fill="#55EFC4"/>
+                    <path d="M35 55 Q35 30 60 30 Q85 30 85 55" fill="#55EFC4"/>
+                    <circle cx="48" cy="50" r="6" fill="#fff"/>
+                    <circle cx="72" cy="50" r="6" fill="#fff"/>
+                    <circle cx="49" cy="51" r="3" fill="#333"/>
+                    <circle cx="73" cy="51" r="3" fill="#333"/>
+                    <path d="M52 65 Q60 72 68 65" stroke="#333" stroke-width="2" fill="none"/>
+                    <path d="M40 78 Q50 88 60 84 Q70 88 80 78" fill="#55EFC4" stroke="#3DD4AD" stroke-width="2"/>
+                    <circle cx="45" cy="82" r="4" fill="#fff" opacity="0.6"/>
+                    <circle cx="75" cy="82" r="4" fill="#fff" opacity="0.6"/>
+                </svg>`,
+                'V': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <path d="M60 20 L85 80 L75 80 L60 45 L45 80 L35 80 Z" fill="#FD79A8"/>
+                    <circle cx="52" cy="38" r="5" fill="#fff"/>
+                    <circle cx="68" cy="38" r="5" fill="#fff"/>
+                    <circle cx="53" cy="39" r="2.5" fill="#333"/>
+                    <circle cx="69" cy="39" r="2.5" fill="#333"/>
+                    <path d="M55 50 Q60 55 65 50" stroke="#333" stroke-width="2" fill="none"/>
+                    <path d="M30 80 Q25 85 30 90" stroke="#FD79A8" stroke-width="4" fill="none"/>
+                    <path d="M90 80 Q95 85 90 90" stroke="#FD79A8" stroke-width="4" fill="none"/>
+                </svg>`,
+                'W': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <path d="M25 30 L40 75 L55 45 L65 60 L80 35 L95 75" fill="none" stroke="#FDCB6E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="55" cy="42" r="5" fill="#fff"/>
+                    <circle cx="70" cy="35" r="5" fill="#fff"/>
+                    <circle cx="56" cy="43" r="2.5" fill="#333"/>
+                    <circle cx="71" cy="36" r="2.5" fill="#333"/>
+                    <path d="M58 52 Q62 56 67 50" stroke="#333" stroke-width="2" fill="none"/>
+                    <circle cx="40" cy="78" r="6" fill="#FDCB6E"/>
+                    <circle cx="80" cy="78" r="6" fill="#FDCB6E"/>
+                </svg>`,
+                'X': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <rect x="30" y="30" width="60" height="45" rx="5" fill="#6C5CE7"/>
+                    <rect x="35" y="35" width="50" height="35" rx="3" fill="#A29BFE"/>
+                    <line x1="35" y1="35" x2="85" y2="70" stroke="#fff" stroke-width="2" opacity="0.5"/>
+                    <line x1="85" y1="35" x2="35" y2="70" stroke="#fff" stroke-width="2" opacity="0.5"/>
+                    <circle cx="45" cy="48" r="4" fill="#fff"/>
+                    <circle cx="75" cy="48" r="4" fill="#fff"/>
+                    <rect x="50" y="78" width="20" height="12" rx="2" fill="#6C5CE7"/>
+                    <line x1="40" y1="85" x2="30" y2="92" stroke="#6C5CE7" stroke-width="3"/>
+                    <line x1="80" y1="85" x2="90" y2="92" stroke="#6C5CE7" stroke-width="3"/>
+                </svg>`,
+                'Y': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <path d="M60 20 L40 55 L50 55 L60 40 L70 55 L80 55 Z" fill="#00B894"/>
+                    <rect x="55" y="55" width="10" height="30" rx="3" fill="#00B894"/>
+                    <circle cx="53" cy="38" r="4" fill="#fff"/>
+                    <circle cx="67" cy="38" r="4" fill="#fff"/>
+                    <circle cx="54" cy="39" r="2" fill="#333"/>
+                    <circle cx="68" cy="39" r="2" fill="#333"/>
+                    <path d="M56 46 Q60 50 64 46" stroke="#333" stroke-width="2" fill="none"/>
+                    <rect x="45" y="82" width="8" height="10" rx="2" fill="#00B894"/>
+                    <rect x="67" y="82" width="8" height="10" rx="2" fill="#00B894"/>
+                </svg>`,
+                'Z': `<svg viewBox="0 0 120 100" width="140" height="120">
+                    <ellipse cx="60" cy="50" rx="32" ry="28" fill="#fff" stroke="#333" stroke-width="3"/>
+                    <path d="M40 40 Q60 30 80 40 Q85 45 80 50 Q60 60 40 50 Q35 45 40 40" fill="#fff" stroke="#333" stroke-width="2"/>
+                    <path d="M45 42 L55 42 M65 42 L75 42" stroke="#333" stroke-width="2"/>
+                    <path d="M42 48 L52 48 M62 48 L72 48" stroke="#333" stroke-width="2"/>
+                    <circle cx="48" cy="45" r="3" fill="#333"/>
+                    <circle cx="72" cy="45" r="3" fill="#333"/>
+                    <rect x="35" y="78" width="10" height="15" rx="3" fill="#E17055"/>
+                    <rect x="75" y="78" width="10" height="15" rx="3" fill="#E17055"/>
+                    <path d="M40 78 L37 70 M80 78 L83 70" stroke="#333" stroke-width="3"/>
+                </svg>`
+            };
+
+            container.innerHTML = illustrations[item.letter] || `<div style="font-size: 80px;">${item.letter}</div>`;
+        }
+
+        // Confetti Effect
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#6BCB77', '#4D96FF', '#FF6B9D', '#FFD93D'];
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti';
+            document.body.appendChild(confettiContainer);
+
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = '-20px';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confettiContainer.appendChild(piece);
+            }
+
+            setTimeout(() => confettiContainer.remove(), 4000);
+        }
+
+        // Speech Bubble
+        function showSpeech(text) {
+            const bubble = document.getElementById('speech-bubble');
+            const speechText = document.getElementById('speech-text');
+            const mascot = document.getElementById('mascot');
+            const rect = mascot.getBoundingClientRect();
+
+            speechText.textContent = text;
+            bubble.style.left = Math.min(rect.left + rect.width / 2 - 100, window.innerWidth - 220) + 'px';
+            bubble.style.top = (rect.top - 70) + 'px';
+            bubble.style.opacity = '1';
+
+            setTimeout(() => {
+                bubble.style.opacity = '0';
+            }, 2500);
+        }
+
+        function mascotTalk() {
+            resumeAudio();
+            playClickSound();
+            
+            const phrases = [
+                'Halo teman-teman!',
+                'Ayo belajar huruf!',
+                'Kamu pasti bisa!',
+                'Semangat terus ya!',
+                'Huruf mana favoritmu?',
+                'Klik huruf untuk melihat!',
+                'Dengarkan suaranya!',
+                'Nyanyikan bersama!'
+            ];
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            showSpeech(randomPhrase);
+            speak(randomPhrase);
+        }
+
+        function showInitialSpeech() {
+            setTimeout(() => {
+                startMusic();
+                showSpeech('Halo! Ayo belajar huruf dengan suara!');
+                speak('Halo teman-teman! Selamat datang di game belajar huruf. Klik tombol musik untuk mendengar lagu!');
+            }, 1500);
+        }
+
+        // Load voices when available
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = () => {};
+        }
+    </script>
+</body>
+</html>
